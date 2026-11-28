@@ -1,0 +1,199 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Grand Theft Auto VI</title>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;cursor:none;font-family:"Segoe UI",Arial,sans-serif}
+video{position:fixed;inset:0;width:100vw;height:100vh;background:#000;display:none}
+#v1,#v2{object-fit:cover}#v3{object-fit:contain}
+#stage{position:fixed;left:50%;top:50%;width:min(100vw,177.78vh);height:min(56.25vw,100vh);transform:translate(-50%,-50%);display:none;container-type:inline-size}
+#stage img.bg{width:100%;height:100%;display:block}
+#bar{position:absolute;left:4.2%;width:21%;height:7%;transform:translateY(-50%);mix-blend-mode:screen;opacity:.9;transition:top .08s}
+.item{position:absolute;left:4%;width:23%;height:5.6%;transform:translateY(-50%);cursor:pointer}
+#extra{position:absolute;left:6.1%;transform:translateY(-50%);color:#fff;font-size:1.75cqw;white-space:nowrap;pointer-events:none}
+#toast{position:fixed;bottom:6%;left:50%;transform:translateX(-50%);background:#000c;color:#fff;padding:14px 28px;border:2px solid #f0f;border-radius:8px;font-size:22px;display:none;z-index:30}
+#start{position:fixed;inset:0;background:#000;color:#fff;display:none;align-items:center;justify-content:center;font-size:28px;cursor:pointer;z-index:40}
+#auth{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:20;background:radial-gradient(circle at 50% 30%,#a02fd0aa,#1a0a33ee 70%),#000;color:#fff}
+#box{width:min(420px,90vw);background:#150a2bdd;border:2px solid #f0f;border-radius:14px;padding:28px;box-shadow:0 0 40px #f0f8}
+#box h1{margin:0 0 18px;text-align:center;font-size:26px;letter-spacing:2px;text-shadow:0 0 12px #f0f}
+.tabs{display:flex;gap:8px;margin-bottom:18px}
+.tab{flex:1;text-align:center;padding:10px;border:1px solid #f0f8;border-radius:8px;cursor:pointer;opacity:.6}
+.tab.on{background:linear-gradient(90deg,#d34bff,#7b2fd0);opacity:1}
+#box input{width:100%;box-sizing:border-box;margin-bottom:12px;padding:12px;border-radius:8px;border:1px solid #a6f;background:#0008;color:#fff;font-size:16px;cursor:text}
+#go{width:100%;padding:13px;border:0;border-radius:8px;background:linear-gradient(90deg,#ff4fd8,#8a3ffc);color:#fff;font-size:18px;cursor:pointer;margin-top:4px}
+#hint{text-align:center;margin-top:14px;font-size:13px;opacity:.6}
+#fly{position:fixed;inset:0;background:#edf8fe;display:none;z-index:25;overflow:hidden}
+#mapw{position:absolute;top:0;height:100vh;width:100vh;left:calc((100vw - 100vh)/2)}
+#mapw img{width:100%;height:100%;display:block}
+#pin{position:absolute;left:68.1%;top:72.4%;width:1.6%;height:1.6%;margin:-.8% 0 0 -.8%;border-radius:50%;background:#f0f;box-shadow:0 0 0 0 #f0f;animation:pl 1s infinite}
+@keyframes pl{to{box-shadow:0 0 0 2.5vh #f0f0}}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+#cap{position:absolute;top:5%;width:100%;text-align:center;font-size:3.2vh;color:#7b2fd0;font-weight:700;letter-spacing:2px}
+#load{position:fixed;inset:0;background:#000;display:none;z-index:25}
+#load img{width:100%;height:100%;object-fit:cover;display:block}
+#lb{position:absolute;left:10%;right:10%;bottom:7%;color:#fff;text-shadow:0 0 8px #000}
+#lt{font-size:2.6vh;margin-bottom:1vh;display:flex;justify-content:space-between}
+#lbar{height:1.6vh;border:2px solid #fff;border-radius:99px;background:#0006;overflow:hidden}
+#lfill{height:100%;width:0;background:linear-gradient(90deg,#ff4fd8,#8a3ffc)}
+#world{position:fixed;inset:0;background:#000;display:none;z-index:25}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+#whint{position:absolute;left:2.2vh;top:2vh;color:#fff;opacity:.7;font-size:2vh}
+#wheel{position:fixed;left:50%;top:50%;width:0;height:0;display:none;z-index:50;pointer-events:none}
+#wheel .wi{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:112px;height:112px;border-radius:50%;background:rgba(10,10,20,.78);border:3px solid #ff3d9a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 15px system-ui,sans-serif;transition:transform .08s}
+#wheel .wi b{font-size:38px;font-weight:400;line-height:1.1}
+#wheel .wi.on{transform:translate(-50%,-50%) scale(1.18);background:#ff3d9a}
+#wheel #wc{position:absolute;left:-175px;top:-175px;width:350px;height:350px;border-radius:50%;border:2px solid rgba(255,255,255,.18)}
+</style></head><body>
+<video id="v1" src="intro1.mp4" playsinline></video>
+<video id="v2" src="intro2.mp4" playsinline></video>
+<video id="v3" src="intro3.mp4" playsinline></video>
+<div id="stage"><img class="bg" src="menu.jpg"><img id="bar" src="bar.png"><div id="extra">Стрелочки перевёл</div></div>
+<div id="auth"><div id="box"><h1>GRAND THEFT AUTO VI</h1>
+<div class="tabs"><div class="tab on" id="t0">Вход</div><div class="tab" id="t1">Регистрация</div></div>
+<input id="em" placeholder="Логин или почта" autocomplete="off"><input id="pw" type="password" placeholder="Пароль"><input id="pw2" type="password" placeholder="Повторите пароль" style="display:none">
+<button id="go">Войти</button><div id="hint">Esc — назад в меню</div></div></div>
+<div id="fly"><div id="mapw"><img src="map.jpg"><div id="pin"></div></div><div id="cap">Летим в Вайс-Сити...</div><div id="flash"></div></div>
+<div id="load"><img src="loading.jpg"><div id="lb"><div id="lt"><span id="ltx">Загрузка...</span><span id="lp">0%</span></div><div id="lbar"><div id="lfill"></div></div></div></div>
+<div id="world"><canvas id="cv"></canvas><div id="whint">WASD / стрелки — идти, Ctrl — бежать, Shift — присесть, Пробел — прыжок, Tab (зажать) — оружие, ЛКМ — удар/бросок, ПКМ (зажать) — камера, колесо — зум, Esc — меню</div></div>
+<div id="toast"></div><div id="start">Нажмите, чтобы запустить GTA VI</div>
+<script src="island.js"></script>
+<script src="human.js"></script>
+<script>
+const $=id=>document.getElementById(id),v1=$('v1'),v2=$('v2'),v3=$('v3'),st=$('stage'),bar=$('bar'),auth=$('auth');
+const N=7,ys=[490,544,597,651,704,756,809].map(y=>y/941*100);
+$('extra').style.top=ys[6]+'%';
+const jokes=['Загрузка GTA VI... осталось примерно 500 лет','Ошибка 404: Рокстар не найден','Это шуточный порт :) Настоящая GTA VI ещё не вышла на ПК','Недостаточно денег. Купите Shark Card','Разработчики всё ещё пилят GTA VI'];
+let sel=0,ji=0,mode='intro',reg=false;
+for(let i=0;i<N;i++){const d=document.createElement('div');d.className='item';d.style.top=ys[i]+'%';d.onmouseenter=()=>pick(i);d.onclick=()=>act(i);st.appendChild(d)}
+function pick(i){sel=(i+N)%N;bar.style.top=ys[sel]+'%'}
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e.t);e.t=setTimeout(()=>e.style.display='none',2800)}
+function hideAll(){[v1,v2,v3].forEach(v=>{v.pause();v.style.display='none'});st.style.display='none';auth.style.display='none';$('fly').style.display='none';$('load').style.display='none';$('world').style.display='none'}
+function menu(){hideAll();mode='menu';st.style.display='block';pick(sel)}
+function showAuth(){hideAll();mode='auth';auth.style.display='flex';setTab(false);$('em').focus()}
+function setTab(r){reg=r;$('t0').classList.toggle('on',!r);$('t1').classList.toggle('on',r);$('pw2').style.display=r?'block':'none';$('go').textContent=r?'Подтвердить':'Войти'}
+$('t0').onclick=()=>setTab(false);$('t1').onclick=()=>setTab(true);
+function submit(){if(!$('em').value||!$('pw').value)return toast('Заполните все поля');
+ if(reg&&$('pw').value!==$('pw2').value)return toast('Пароли не совпадают');
+ if(reg)return fly();toast('Неверный пароль. Ну или сервера Rockstar упали')}
+$('go').onclick=submit;
+
+const FX=.681,FY=.724,ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+function fly(){hideAll();mode='fly';loadModel();$('fly').style.display='block';const mw=$('mapw'),fl=$('flash');
+ mw.style.transformOrigin=FX*100+'% '+FY*100+'%';mw.style.transform='none';fl.style.opacity=0;
+ const W=innerWidth,H=innerHeight,px=(W-H)/2+FX*H,py=FY*H,S=22,T0=performance.now()+1200,D=3800;
+ (function f(now){if(mode!='fly')return;let t=Math.min(Math.max((now-T0)/D,0),1),e=ease(t);
+  mw.style.transform='translate('+(e*(W/2-px))+'px,'+(e*(H/2-py))+'px) scale('+Math.pow(S,e)+')';
+  fl.style.opacity=t>.82?(t-.82)/.18:0;
+  if(t<1)requestAnimationFrame(f);else loadScreen()})(performance.now())}
+function loadScreen(){hideAll();mode='load';$('load').style.display='block';$('lfill').style.width='0';
+ let p=0,last=performance.now();const lp=$('lp'),lt=$('ltx');lt.textContent='Загрузка...';
+ (function f(now){if(mode!='load')return;const dt=Math.min((now-last)/1000,.1);last=now;p+=dt*(p<60?9:p<90?7:2.5);
+  if(!modelOk&&p>95)p=95;if(p>=100)p=100;$('lfill').style.width=p+'%';lp.textContent=Math.floor(p)+'%';
+  if(p>=100){lt.textContent='Готово!';setTimeout(()=>{if(mode=='load')startGame()},600);return}
+  requestAnimationFrame(f)})(last)}
+
+const keys={};
+let modelP=null,modelOk=false;
+function loadModel(){if(modelP)return modelP;
+ modelP=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='model.js';sc.onload=res;sc.onerror=()=>rej(new Error('model.js'));document.head.appendChild(sc)})
+  .then(()=>{Human.init($('cv'));return loadIsland().then(()=>Human.load(window.HUMAN_B64));}).then(()=>{window.HUMAN_B64=null;modelOk=true}).catch(e=>{modelP=null;console.error(e);toast('Не удалось загрузить модель')});
+ return modelP}
+// позиция/направление персонажа и камера (лёгкая процедурная анимация + прыжок на Пробел)
+const WEAP=[{n:'Кулаки',i:'✊',a:-90},{n:'Снежок',i:'❄️',a:90}];
+let wsel=0,wcur=0,wb=0,whov=0,wopen=false;
+const wh=document.createElement('div');wh.id='wheel';
+wh.innerHTML='<div id="wc"></div>'+WEAP.map((w,i)=>`<div class="wi" id="wi${i}" style="--x:${Math.round(Math.sin(w.a*Math.PI/180)*150)}px;--y:${Math.round(-Math.cos(w.a*Math.PI/180)*150)}px"><b>${w.i}</b><span>${w.n}</span></div>`).join('');
+$('world').appendChild(wh);
+function wlight(){WEAP.forEach((_,i)=>$('wi'+i).classList.toggle('on',i==whov))}
+function wheelShow(on){if(on===wopen)return;wopen=on;wh.style.display=on?'block':'none';if(on){whov=wsel;wlight();document.body.style.cursor='default'}else wsel=whov}
+document.addEventListener('mousemove',e=>{if(!wopen)return;const dx=e.clientX-innerWidth/2,dy=e.clientY-innerHeight/2;if(Math.hypot(dx,dy)<40)return;
+ const a=Math.atan2(dx,-dy)*180/Math.PI;let best=whov,bd=1e9;
+ WEAP.forEach((w,i)=>{const d=Math.abs(((a-w.a+540)%360)-180);if(d<bd){bd=d;best=i}});if(best!=whov){whov=best;wlight()}});
+function poseFor(w){const s=Math.sin(ph)*.4*mv;
+ if(w==0)return{L:{up:[.12,-.97,.12+s],fore:[.1,-.6,.8]},R:{up:[-.12,-.97,.12-s],fore:[-.1,-.6,.8]}};
+ return{L:{up:[.2,-.9,.35],fore:[-.37,.2,.9]},R:{up:[-.2,-.9,.35],fore:[.37,.2,.9]}}}
+// ЛКМ: удар кулаком / бросок снежка (камера — зажать ПКМ)
+let atk=null,atkHand=0,atkRel=false,atkLean=0,bv=1;const snow=[],A_DUR=[.38,.62];
+function kf(t,K){for(let i=0;i<K.length-1;i++)if(t<=K[i+1][0]){const u=(t-K[i][0])/(K[i+1][0]-K[i][0]);return K[i][1].map((v,j)=>v+(K[i+1][1][j]-v)*u)}return K[K.length-1][1]}
+function attack(){if(mode!='game'||atk||wopen||wb<.9)return;
+ face=Math.atan2(-Math.sin(yaw),-Math.cos(yaw));atk={t:0,k:wcur,h:atkHand};atkRel=false;if(wcur==0)atkHand^=1}
+function atkPose(b){if(!atk)return b;const u=atk.t/A_DUR[atk.k],P=JSON.parse(JSON.stringify(b)),K=(a,w,p)=>[[0,a],[.3,w],[.55,p],[1,a]];
+ if(atk.k==0){const s=atk.h?'R':'L',m=v=>atk.h?[-v[0],v[1],v[2]]:v;
+  P[s].up=kf(u,K(b[s].up,m([.15,-.85,-.3]),m([.15,-.1,.99])));P[s].fore=kf(u,K(b[s].fore,m([.1,.45,.85]),m([.05,.05,1])))}
+ else{P.R.up=kf(u,K(b.R.up,[-.45,.3,-.85],[-.1,.1,1]));P.R.fore=kf(u,K(b.R.fore,[-.2,.8,-.6],[0,.3,1]))}
+ return P}
+function atkStep(dt){atkLean=0;
+ if(atk){if(atk.k!=wcur)atk=null;else{atk.t+=dt;const u=atk.t/A_DUR[atk.k];
+  if(u>=1)atk=null;else{atkLean=Math.sin(u*Math.PI)*(atk.k==0?.28:.2);
+   if(atk.k==1&&!atkRel&&u>=.5){atkRel=true;const r=Human.dbg(),w=r&&r.wW&&r.wW[1],d=[-Math.sin(yaw),-Math.cos(yaw)];
+    snow.push({p:w?w.slice():[hx,1.4,hz],v:[d[0]*13,3.2,d[1]*13],l:3})}}}}
+ const holding=!(atk&&atk.k==1&&atkRel&&atk.t/A_DUR[1]<.85);bv+=((holding?1:0)-bv)*Math.min(1,dt*12);
+ for(let i=snow.length-1;i>=0;i--){const b=snow[i];b.v[1]-=9.8*dt;b.p[0]+=b.v[0]*dt;b.p[1]+=b.v[1]*dt;b.p[2]+=b.v[2]*dt;b.l-=dt;if(b.p[1]<.08||b.l<=0)snow.splice(i,1)}}
+// остров: маска суши (для столкновений с берегом) и загрузка текстуры
+const ISL=window.ISLAND||null;
+function landAt(x,z){if(!ISL||!ISL.m)return true;const u=(x/ISL.W+.5)*ISL.w,v=(z/ISL.H+.5)*ISL.h;
+ if(u<0||v<0||u>=ISL.w||v>=ISL.h)return false;return ISL.m[((v|0)*ISL.w+(u|0))*4]>=118}
+function loadIsland(){return new Promise(res=>{if(!ISL)return res();const im=new Image();
+ im.onload=()=>{try{const c=document.createElement('canvas');c.width=ISL.w;c.height=ISL.h;const x=c.getContext('2d');x.drawImage(im,0,0);
+  ISL.m=x.getImageData(0,0,ISL.w,ISL.h).data;Human.setWorld(im,ISL.W,ISL.H)}catch(e){console.error(e)}res()};
+ im.onerror=()=>res();im.src=ISL.png})}
+let cr=0,spd=0,jy=0,vy=0,ph=0,mv=0,landT=0,hx=(window.ISLAND?window.ISLAND.start[0]:0),hz=(window.ISLAND?window.ISLAND.start[1]:0),face=0,yaw=Math.PI,pitch=.2,dist=4.2,drag=false;
+const cv=$('cv');
+function sizeCv(){const d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(innerWidth*d);cv.height=Math.round(innerHeight*d)}
+addEventListener('resize',sizeCv);
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+cv.addEventListener('pointerdown',e=>{if(e.button==0&&e.pointerType!='touch'){attack();return}drag=true;cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
+cv.addEventListener('pointerup',()=>{drag=false;cv.style.cursor='grab'});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw-=e.movementX*.006;pitch=Math.max(-.2,Math.min(1.3,pitch+e.movementY*.005))});
+cv.addEventListener('wheel',e=>{e.preventDefault();dist=Math.max(1.8,Math.min(12,dist+e.deltaY*.004))},{passive:false});
+function startGame(){hideAll();mode='game';$('world').style.display='block';sizeCv();
+ for(const k in keys)delete keys[k];
+ let last=performance.now();
+ (function f(now){if(mode!='game')return;const dt=Math.min((now-last)/1000,.1);last=now;
+  let fw=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0),sd=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);
+  const run=!!(keys.ControlLeft||keys.ControlRight),moving=!!(fw||sd);
+  const crouch=!!(keys.ShiftLeft||keys.ShiftRight)&&jy==0;
+  cr+=((crouch?1:0)-cr)*Math.min(1,dt*12);
+  spd+=((moving?(crouch?1:(run?5.2:1.9)):0)-spd)*Math.min(1,dt*9);
+  if(fw||sd){const sp=spd*dt;
+   let dx=-Math.sin(yaw)*fw+Math.cos(yaw)*sd,dz=-Math.cos(yaw)*fw-Math.sin(yaw)*sd;const l=Math.hypot(dx,dz);dx/=l;dz/=l;
+   {const nx=hx+dx*sp,nz=hz+dz*sp;if(landAt(nx,nz)){hx=nx;hz=nz}else if(landAt(nx,hz))hx=nx;else if(landAt(hx,nz))hz=nz}let df=Math.atan2(dx,dz)-face;df=Math.atan2(Math.sin(df),Math.cos(df));face+=df*Math.min(1,dt*14)}
+  // прыжок (Пробел) и лёгкая процедурная анимация
+  if(keys.Space&&jy==0&&vy==0&&cr<.3){vy=6.2;landT=0}
+  if(jy>0||vy>0){vy-=18*dt;jy+=vy*dt;if(jy<=0){jy=0;vy=0;landT=.18}}
+  if(landT>0)landT=Math.max(0,landT-dt);
+  const air=jy>0,k=Math.min(1,dt*10);mv+=((moving&&!air?1:0)-mv)*k;
+  ph+=dt*(run?11:7)*(moving?1:0);
+  const amp=run?1.6:1,bob=Math.abs(Math.sin(ph))*.045*amp*mv,
+   breath=Math.sin(now/1000*2)*.006*(1-mv);
+  let sy=1+breath,lean=mv*(run?.2:.06);
+  if(air)sy=1+Math.max(-.05,Math.min(.07,vy*.012));
+  else if(landT>0)sy=1-Math.sin(landT/.18*Math.PI)*.09;
+  if(air)lean=.1;
+  atkStep(dt);sy*=1-.3*cr;lean+=cr*.2+atkLean;
+  const ex={y:jy+bob*(1-cr*.7),lean:lean,roll:Math.sin(ph)*.06*amp*mv*(1-cr*.5),sy:sy,wide:1+.3*cr};
+  if(wcur!=wsel){wb+=(0-wb)*Math.min(1,dt*14);if(wb<.04){wb=0;wcur=wsel}}else wb+=(1-wb)*Math.min(1,dt*8);
+  ex.pose=atkPose(poseFor(wcur));ex.pb=wb;ex.ballS=wcur==1?wb*bv:0;ex.ballHand=(atk&&atk.k==1)?'R':null;ex.proj=snow;
+  const ty=1.1+jy*.5-cr*.35,cx=hx+Math.sin(yaw)*Math.cos(pitch)*dist,cy=ty+Math.sin(pitch)*dist,cz=hz+Math.cos(yaw)*Math.cos(pitch)*dist;
+  Human.draw(cv.width,cv.height,[hx,hz],face,{eye:[cx,Math.max(.1,cy),cz],target:[hx,ty,hz]},ex);
+  requestAnimationFrame(f)})(last)}
+function playVid(v,next){hideAll();v.style.display='block';v.currentTime=0;v.onended=next;const p=v.play();
+ if(p)p.catch(()=>{const s=$('start');s.style.display='flex';s.onclick=()=>{s.style.display='none';v.play()}})}
+function act(i){
+ if(i==0||i==1)return showAuth();
+ if(i==6){mode='video';return playVid(v3,menu)}
+ if(i==5){try{window.close()}catch(e){}location.href='about:blank';return}
+ toast(jokes[ji++%jokes.length])}
+document.addEventListener('keydown',e=>{
+ if(mode=='game'&&e.code=='Tab'){e.preventDefault();wheelShow(true);return}
+ if(mode=='game'&&(e.code=='Digit1'||e.code=='Digit2')){wsel=whov=e.code=='Digit1'?0:1;return}
+ if(mode=='game'){keys[e.code]=1;if(e.ctrlKey)e.preventDefault();if(e.key.startsWith('Arrow')||e.code=='Space')e.preventDefault()}
+ if(e.key=='Escape'){if(mode=='menu')act(5);else menu();return}
+ if(mode=='auth'){if(e.key=='Enter')submit();return}
+ if(mode!='menu')return;
+ if(e.key=='ArrowDown'){pick(sel+1);e.preventDefault()}else if(e.key=='ArrowUp'){pick(sel-1);e.preventDefault()}else if(e.key=='Enter')act(sel)});
+addEventListener('blur',()=>{for(const k in keys)delete keys[k];wheelShow(false)});
+document.addEventListener('keyup',e=>{delete keys[e.code];if(e.code=='Tab')wheelShow(false)});
+document.addEventListener('mousemove',()=>{document.body.style.cursor='default'});
+function intro(v,next){hideAll();v.style.display='block';const p=v.play();v.onended=next;
+ if(p)p.catch(()=>{const s=$('start');s.style.display='flex';s.onclick=()=>{s.style.display='none';v.play()}})}
+v1.onerror=()=>intro(v2,menu);v2.onerror=menu;
+intro(v1,()=>intro(v2,menu));
+</script></body></html>
